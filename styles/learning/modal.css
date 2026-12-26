@@ -204,3 +204,41 @@
 .stars .star:hover~.star {
   color: #cbd5e1;
 }
+
+
+/* lesson file */
+.file-box {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.file-box i {
+  font-size: 24px;
+  color: #185FA5;
+}
+
+.file-box strong {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.file-action {
+  padding: 7px 12px;
+  border: 1px solid #B5D4F4;
+  border-radius: 8px;
+  background-color: white;
+  color: #185FA5;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.file-action:hover {
+  background-color: #E6F1FB;
+}
+
+.file-preview {
+  width: 100%;
+  height: 420px;
+  border: 1px solid #B5D4F4;
+  border-radius: 8px;
+}

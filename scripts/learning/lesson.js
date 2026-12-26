@@ -5,17 +5,70 @@
 let readCourse = null;
 let readLesson = null;
 
-// <div class="file-box"><strong>notes.pdf</strong></div>
+// A link styled as a button. download = the file name, or "" to just open it.
+function fileLink(text, url, download) {
+
+    let link = document.createElement("a");
+    link.className = "file-action";
+    link.textContent = text;
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+
+    if (download !== "") {
+        link.download = download;
+    }
+    return link;
+}
+
+// File row: name, Preview (PDF, image or text), Open and Download
 function showFile(file) {
+
+    let icon = document.createElement("i");
+    icon.className = "bi bi-file-earmark-text";
 
     let nameText = document.createElement("strong");
     nameText.textContent = file.name;
 
     let box = document.createElement("div");
     box.className = "file-box";
+    box.append(icon);
     box.append(nameText);
 
-    return box;
+    let wrapper = document.createElement("div");
+    wrapper.append(box);
+
+    // Web links often refuse to be shown inside another page, so only project files get a preview
+    let canPreview = !file.url.startsWith("http") && /\.(pdf|png|jpe?g|txt)$/i.test(file.url);
+
+    if (canPreview) {
+        let previewButton = document.createElement("button");
+        previewButton.className = "file-action";
+        previewButton.textContent = "Preview";
+
+        previewButton.addEventListener("click", () => {
+            let frame = wrapper.querySelector("iframe");
+
+            if (frame === null) {
+                frame = document.createElement("iframe");
+                frame.className = "file-preview";
+                frame.src = file.url;
+                frame.title = file.name;
+                wrapper.append(frame);
+                previewButton.textContent = "Hide preview";
+            } else {
+                frame.remove();
+                previewButton.textContent = "Preview";
+            }
+        });
+
+        box.append(previewButton);
+    }
+
+    box.append(fileLink("Open", file.url, ""));
+    box.append(fileLink("Download", file.url, file.name));
+
+    return wrapper;
 }
 
 function openLesson(course, lesson) {
