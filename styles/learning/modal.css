@@ -242,3 +242,33 @@
   border: 1px solid #B5D4F4;
   border-radius: 8px;
 }
+
+/* take a course */
+.available-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background-color: #E6F1FB;
+  color: #185FA5;
+  font-size: 26px;
+}
+
+.available-text {
+  flex: 1;
+}
+
+.labels {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+@media (max-width: 500px) {
+  .available {
+    flex-wrap: wrap;
+  }
+}

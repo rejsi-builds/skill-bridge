@@ -220,6 +220,9 @@ function renderAvailable() {
             return;
         }
 
+        let icon = document.createElement("i");
+        icon.className = "available-icon bi " + course.icon;
+
         let title = document.createElement("strong");
         title.textContent = course.title;
 
@@ -227,21 +230,31 @@ function renderAvailable() {
         description.textContent = course.description;
 
         let info = document.createElement("small");
-        info.textContent = "Lecturer: " + course.lecturer + " · " + course.category + " · " + course.difficulty;
+        info.textContent = course.lecturer + " · " + countLessons(course).total + " lessons";
+
+        let labels = document.createElement("div");
+        labels.className = "labels";
+
+        [course.category, course.difficulty].forEach((text) => {
+            labels.append(makeElement("span", "chip open", text));
+        });
 
         let leftBox = document.createElement("div");
+        leftBox.className = "available-text";
         leftBox.append(title);
         leftBox.append(description);
         leftBox.append(info);
+        leftBox.append(labels);
 
         let takeButton = document.createElement("button");
-        takeButton.textContent = "Take";
+        takeButton.textContent = "Take course";
         takeButton.addEventListener("click", () => {
             takeCourse(course);
         });
 
         let row = document.createElement("div");
         row.className = "available";
+        row.append(icon);
         row.append(leftBox);
         row.append(takeButton);
 
