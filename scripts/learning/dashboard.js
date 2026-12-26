@@ -335,6 +335,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // Every minute: a webinar may have started or ended
+    setInterval(renderSchedule, 60000);
+
     // Lesson window: finish the lesson
     document.getElementById("lessonDone").addEventListener("click", markLessonDone);
 

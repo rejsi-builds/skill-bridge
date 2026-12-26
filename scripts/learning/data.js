@@ -110,7 +110,11 @@ function buildCourses() {
                 webinars.push({
                     date: webinar.date,
                     time: webinar.time,
-                    title: webinar.title
+                    title: webinar.title,
+                    description: webinar.description,
+                    duration: webinar.duration,
+                    link: webinar.link,
+                    required: webinar.required
                 });
             }
         });
