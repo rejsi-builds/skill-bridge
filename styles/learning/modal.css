@@ -94,3 +94,70 @@
   padding: 10px 14px;
   margin: 14px 0 10px;
 }
+
+
+/* submit and review windows */
+.answer {
+  display: block;
+  width: 100%;
+  margin: 8px 0 12px;
+  padding: 12px;
+  border: 1px solid #B5D4F4;
+  border-radius: 8px;
+  background-color: #F8FBFE;
+  font: inherit;
+  resize: vertical;
+}
+
+.answer:focus {
+  outline: 2px solid #185FA5;
+  outline-offset: -1px;
+  background-color: white;
+}
+
+.error {
+  color: #A93226;
+}
+
+.modal-box.review-box {
+  width: 460px;
+  text-align: center;
+}
+
+.review-box .buttons {
+  justify-content: center;
+}
+
+.rating-word {
+  margin: 4px 0 12px;
+  color: #5a6b7d;
+}
+
+.stars {
+  display: inline-flex;
+}
+
+.star,
+.star:hover {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  color: #cbd5e1;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.stars.big .star {
+  padding: 0 5px;
+  font-size: 44px;
+}
+
+/* hovering shows the rating you are about to pick */
+.stars .star.on,
+.stars:hover .star {
+  color: #f4b942;
+}
+
+.stars .star:hover~.star {
+  color: #cbd5e1;
+}

@@ -14,8 +14,17 @@ function renderAll() {
     renderCourses();
     renderCourseContent();
     renderStudents();
+    renderReviews();
     renderAssessments();
     renderWebinars();
 }
 
 renderAll();
+
+// Another tab (the Learn page) changed the data: read it again and redraw
+window.addEventListener("storage", (event) => {
+    if (event.key === Store.key) {
+        courses = Store.load().courses;
+        renderAll();
+    }
+});

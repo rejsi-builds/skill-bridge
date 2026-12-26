@@ -74,9 +74,6 @@ function renderCourses() {
     document.getElementById("courseList").innerHTML = html;
     document.getElementById("totalCourses").textContent = myCourses.length;
     document.getElementById("totalStudents").textContent = totalStudents;
-
-    // No courses (a new account) = no rating to show
-    document.getElementById("averageRating").textContent = myCourses.length === 0 ? "–" : "4.8 / 5";
 }
 
 

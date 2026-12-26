@@ -87,9 +87,16 @@ function renderDetails(id) {
 // Mark a lesson as finished or unfinished
 function toggleLesson(course, lesson) {
 
+    let wasCompleted = isCompleted(course);
+
     lesson.done = !lesson.done;
     saveData();
 
     renderDetails(course.id);
     renderAll();
+
+    // The course was just finished: ask for a review
+    if (!wasCompleted && isCompleted(course) && course.review === null) {
+        openReview(course.id);
+    }
 }

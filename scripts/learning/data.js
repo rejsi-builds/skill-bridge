@@ -57,10 +57,12 @@ function buildCourses() {
 
         let doneLessons = [];
         let submitted = [];
+        let review = null;
 
         if (myEnrollment !== null) {
             doneLessons = myEnrollment.doneLessons;
             submitted = myEnrollment.submitted;
+            review = myEnrollment.review || null;
         }
 
         // Chapters and lessons (each lesson knows if I finished it)
@@ -121,14 +123,15 @@ function buildCourses() {
             enrolled: myEnrollment !== null,
             chapters: chapters,
             assignments: assignments,
-            webinars: webinars
+            webinars: webinars,
+            review: review
         });
     });
 
     return list;
 }
 
-const courses = buildCourses();
+let courses = buildCourses();
 
 
 // Save what the student did (took a course, ticked a lesson).
@@ -189,6 +192,8 @@ function saveData() {
                     enrollment.submitted.push(assignment.id);
                 }
             });
+
+            enrollment.review = course.review;
         });
     });
 }

@@ -66,7 +66,7 @@
 
             <!-- Schedule -->
             <div id="scheduleTab" class="hidden">
-                <p class="hint">Your upcoming webinars.</p>
+                <p class="hint">Live sessions from your courses. You are registered automatically.</p>
                 <div id="scheduleList"></div>
             </div>
 
@@ -113,12 +113,33 @@
         </div>
     </div>
 
+    <!-- Review window: appears when a course is finished -->
+    <div class="modal-bg" id="reviewModal">
+        <div class="modal-box review-box">
+            <button class="close" id="closeReviewButton" aria-label="Close">✕</button>
+            <h2>How was the course?</h2>
+            <p class="hint" id="reviewCourseTitle"></p>
+
+            <div class="stars big" id="stars"></div>
+            <p class="rating-word" id="ratingWord"></p>
+
+            <textarea class="answer" id="reviewComment" rows="4" aria-label="Comment"
+                placeholder="Tell the lecturer what you liked (optional)"></textarea>
+            <p class="error hidden" id="reviewError">Choose a star rating first.</p>
+
+            <div class="buttons">
+                <button class="light" id="laterReviewButton">Not now</button>
+                <button id="reviewButton">Send review</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Take course window -->
     <div class="modal-bg" id="takeModal">
         <div class="modal-box">
             <button class="close" id="closeTakeButton">✕</button>
             <h2>Take a Course</h2>
-            <p class="hint">Courses from the Teach tab that you have not taken yet.</p>
+            <p class="hint">Pick a course to start learning.</p>
             <div id="availableList"></div>
         </div>
     </div>
@@ -130,6 +151,7 @@
     <script src="../../scripts/learning/tasks.js"></script>
     <script src="../../scripts/learning/lesson.js"></script>
     <script src="../../scripts/learning/course.js"></script>
+    <script src="../../scripts/learning/review.js"></script>
     <script src="../../scripts/learning/dashboard.js"></script>
 </body>
 

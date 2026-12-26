@@ -158,6 +158,34 @@ function renderCourses() {
         card.append(bar);
         card.append(percentText);
 
+        // Completed courses can be rated at the bottom of the card
+        if (completed) {
+            let label = document.createElement("small");
+            let rating = 0;
+            label.textContent = "Rate this course";
+
+            if (course.review !== null) {
+                rating = course.review.rating;
+                label.textContent = "Your rating";
+            }
+
+            let stars = document.createElement("div");
+            stars.className = "stars";
+            addStars(stars, rating, (value) => {
+                openReview(course.id, value);
+            });
+
+            let footer = document.createElement("div");
+            footer.className = "card-review";
+            footer.append(label);
+            footer.append(stars);
+            footer.addEventListener("click", (event) => {
+                event.stopPropagation();   // do not open the course too
+            });
+
+            card.append(footer);
+        }
+
         card.addEventListener("click", () => {
             openCourse(course.id);
         });
@@ -272,6 +300,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     document.getElementById("closeLessonButton").addEventListener("click", () => {
         closeModal("lessonModal");
+    });
+
+    // Review window
+    document.getElementById("laterReviewButton").addEventListener("click", () => {
+        closeModal("reviewModal");
+    });
+    document.getElementById("closeReviewButton").addEventListener("click", () => {
+        closeModal("reviewModal");
+    });
+    document.getElementById("reviewButton").addEventListener("click", sendReview);
+
+    // Another tab (the Teach page) changed the data: read it again and redraw
+    window.addEventListener("storage", (event) => {
+        if (event.key !== Store.key) {
+            return;
+        }
+
+        courses = buildCourses();
+        closeModal("lessonModal");
+        closeCourse();
+        renderAll();
+
+        if (document.getElementById("takeModal").classList.contains("open")) {
+            renderAvailable();
+        }
     });
 
     // Lesson window: finish the lesson
