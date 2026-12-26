@@ -57,11 +57,13 @@ function buildCourses() {
 
         let doneLessons = [];
         let submitted = [];
+        let submissions = [];
         let review = null;
 
         if (myEnrollment !== null) {
             doneLessons = myEnrollment.doneLessons;
             submitted = myEnrollment.submitted;
+            submissions = myEnrollment.submissions || [];
             review = myEnrollment.review || null;
         }
 
@@ -95,7 +97,8 @@ function buildCourses() {
                 title: assignment.title,
                 details: assignment.details,
                 due: assignment.due,
-                done: submitted.includes(assignment.id)
+                done: submitted.includes(assignment.id),
+                submission: submissions.find((item) => item.id === assignment.id) || null
             });
         });
 
@@ -186,10 +189,14 @@ function saveData() {
 
             // Save the assignments I submitted
             enrollment.submitted = [];
+            enrollment.submissions = [];
 
             course.assignments.forEach((assignment) => {
                 if (assignment.done) {
                     enrollment.submitted.push(assignment.id);
+                }
+                if (assignment.submission !== null) {
+                    enrollment.submissions.push(assignment.submission);
                 }
             });
 

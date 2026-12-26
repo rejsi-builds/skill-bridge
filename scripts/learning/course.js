@@ -80,7 +80,16 @@ function renderDetails(id) {
     detailBody.append(assignmentsTitle);
 
     course.assignments.forEach((assignment) => {
-        detailBody.append(showTasks(assignment.title, assignment.details, dueDate(assignment)));
+        let row = showTasks(assignment, assignment.details);
+
+        // A click goes to the Tasks tab and opens the submit window
+        row.addEventListener("click", () => {
+            showTab("tasks");
+            document.getElementById("tasksButton").scrollIntoView({ behavior: "smooth" });
+            openSubmit(course.id, assignment.id);
+        });
+
+        detailBody.append(row);
     });
 }
 

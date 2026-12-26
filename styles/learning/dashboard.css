@@ -285,6 +285,27 @@ select {
 }
 
 
+/* number on the Tasks tab: a soft pill next to the word */
+.count {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background-color: #E6F1FB;
+  color: #185FA5;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.count.red {
+  background-color: #FCEBE9;
+  color: #A93226;
+}
+
+.count.hidden {
+  display: none;
+}
+
 /* course cards: the rating sits at the bottom */
 .course-card {
   display: flex;

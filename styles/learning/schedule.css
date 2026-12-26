@@ -77,3 +77,84 @@
   text-decoration: line-through;
   color: #999999;
 }
+
+/* assignment rows */
+.task-group {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  color: #5a6b7d;
+}
+
+.task.assignment {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-color: #dbe6f2;
+  background-color: white;
+  color: #1e2a38;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task.assignment:hover {
+  background-color: #F4F9FE;
+  border-color: #185FA5;
+}
+
+.task-text {
+  flex: 1;
+}
+
+.task-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.open .task-icon,
+.chip.open,
+.open .chip {
+  background-color: #E6F1FB;
+  color: #185FA5;
+}
+
+.soon .task-icon,
+.chip.soon,
+.soon .chip {
+  background-color: #FFF1CC;
+  color: #7A5600;
+}
+
+.overdue .task-icon,
+.chip.overdue,
+.overdue .chip {
+  background-color: #FCEBE9;
+  color: #A93226;
+}
+
+.submitted .task-icon,
+.chip.submitted,
+.submitted .chip {
+  background-color: #DFF2E6;
+  color: #1E6B3C;
+}
+
+@media (max-width: 500px) {
+  .task.assignment {
+    flex-wrap: wrap;
+  }
+}

@@ -302,10 +302,18 @@ document.addEventListener("DOMContentLoaded", () => {
         closeModal("lessonModal");
     });
 
-    // Review window
+    // Submit and review windows
+    document.getElementById("closeSubmitButton").addEventListener("click", () => {
+        closeModal("submitModal");
+    });
+    document.getElementById("cancelSubmitButton").addEventListener("click", () => {
+        closeModal("submitModal");
+    });
     document.getElementById("laterReviewButton").addEventListener("click", () => {
         closeModal("reviewModal");
     });
+    document.getElementById("submitFile").addEventListener("change", showFileName);
+    document.getElementById("submitButton").addEventListener("click", sendSubmission);
     document.getElementById("closeReviewButton").addEventListener("click", () => {
         closeModal("reviewModal");
     });

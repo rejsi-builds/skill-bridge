@@ -97,6 +97,13 @@
 
 
 /* submit and review windows */
+.field {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
 .answer {
   display: block;
   width: 100%;
@@ -113,6 +120,42 @@
   outline: 2px solid #185FA5;
   outline-offset: -1px;
   background-color: white;
+}
+
+/* the file input is invisible and covers the box, so click and drop both work */
+.drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 2px dashed #B5D4F4;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.drop:hover,
+.drop:focus-within {
+  border-color: #185FA5;
+  background-color: #F4F9FE;
+}
+
+.drop i {
+  font-size: 26px;
+  color: #185FA5;
+}
+
+.drop small {
+  display: block;
+  color: #5a6b7d;
+}
+
+.drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .error {

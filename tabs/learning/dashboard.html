@@ -43,7 +43,7 @@
             <div class="tabs">
                 <button class="tab active" id="coursesButton">My Courses</button>
                 <button class="tab" id="scheduleButton">Schedule</button>
-                <button class="tab" id="tasksButton">Tasks</button>
+                <button class="tab" id="tasksButton">Tasks <span class="count hidden" id="taskCount"></span></button>
             </div>
 
             <!-- My Courses -->
@@ -109,6 +109,36 @@
             <div class="buttons">
                 <button class="light" id="closeLessonButton">Close</button>
                 <button id="lessonDone">Mark as done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit assignment window -->
+    <div class="modal-bg" id="submitModal">
+        <div class="modal-box">
+            <button class="close" id="closeSubmitButton" aria-label="Close">✕</button>
+            <h2 id="submitTitle"></h2>
+            <p class="hint" id="submitInfo"></p>
+            <span class="chip" id="submitDue"></span>
+            <p id="submitDetails"></p>
+
+            <label class="field" for="submitText">Your answer</label>
+            <textarea class="answer" id="submitText" rows="6"
+                placeholder="Write here, attach a file, or both"></textarea>
+
+            <label class="drop">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>
+                    <strong id="fileName"></strong>
+                    <small id="fileHint"></small>
+                </span>
+                <input type="file" id="submitFile">
+            </label>
+            <p class="error hidden" id="submitError">Write an answer or choose a file first.</p>
+
+            <div class="buttons">
+                <button class="light" id="cancelSubmitButton">Cancel</button>
+                <button id="submitButton">Submit</button>
             </div>
         </div>
     </div>
