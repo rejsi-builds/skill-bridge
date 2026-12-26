@@ -34,8 +34,11 @@ function renderWelcome() {
 
     let taken = getTakenCourses().length;
 
+    // Courses still in progress (completed ones are not counted)
+    let active = getTakenCourses().filter((course) => !isCompleted(course)).length;
+
     let plural = "";
-    if (taken > 1) {
+    if (active > 1) {
         plural = "s";
     }
 
@@ -51,9 +54,12 @@ function renderWelcome() {
     if (taken === 0) {
         document.getElementById("welcomeText").textContent =
             "You have not taken a course yet. Click \"Take Course\" to get started.";
+    } else if (active === 0) {
+        document.getElementById("welcomeText").textContent =
+            "You have completed all your courses. Take a new one to keep learning.";
     } else {
         document.getElementById("welcomeText").textContent =
-            "You are taking " + taken + " course" + plural + ". Keep going, every lesson counts.";
+            "You are taking " + active + " course" + plural + ". Keep going, every lesson counts.";
     }
 }
 
