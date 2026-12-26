@@ -154,7 +154,8 @@ function makeDemoData() {
 
     // Adds one course and gives an id to everything inside it.
     //   takenByUser - the logged-in user already took it
-    //   students    - other students: name, email and how many lessons they finished
+    //   students    - other students: name, email, how many lessons they finished and
+    //                 (optional) their review
     //   due / day   - number of days from today
     function addCourse(def) {
 
@@ -243,7 +244,8 @@ function makeDemoData() {
         for (const student of def.students || []) {
             enrollments.push({
                 email: student.email, name: student.name, courseId: id,
-                doneLessons: lessonIds.slice(0, student.done), submitted: []
+                doneLessons: lessonIds.slice(0, student.done), submitted: [],
+                review: student.review || null
             });
         }
     }
@@ -282,7 +284,8 @@ function makeDemoData() {
                     },
                     {
                         title: "Lesson 4: Loops", minutes: 18, done: false,
-                        text: "A loop repeats code. A for loop goes through a list, a while loop repeats until a condition is false."
+                        text: "A loop repeats code. A for loop goes through a list, a while loop repeats until a condition is false.\nRead the attached cheat sheet for examples.",
+                        file: { name: "python-loops-cheatsheet.pdf", url: "files/python-loops-cheatsheet.pdf" }
                     }
                 ]
             }
@@ -292,7 +295,7 @@ function makeDemoData() {
             { title: "Simple calculator", details: "Upload your calculator as a .py file.", due: 9 }
         ],
         webinars: [
-            { day: 1, time: "10:00", title: "Live Q&A: Functions" },
+            { day: 1, time: "10:00", title: "Live Q&A: Functions", description: "Bring your questions about functions.", link: "https://meet.google.com/abc-defg-hij" },
             { day: 8, time: "10:00", title: "Live coding: Loops" }
         ]
     });
@@ -470,7 +473,10 @@ function makeDemoData() {
         ],
         students: [
             { name: "Emma Wilson", email: "emma.wilson@epoka.edu.al", done: 2 },
-            { name: "Daniel Smith", email: "daniel.smith@epoka.edu.al", done: 3 }
+            {
+                name: "Daniel Smith", email: "daniel.smith@epoka.edu.al", done: 3,
+                review: { rating: 5, comment: "Clear explanations and good examples." }
+            }
         ]
     });
 
@@ -525,7 +531,10 @@ function makeDemoData() {
             { title: "Edit a photo three ways", details: "Upload the original and your three edited versions.", due: 5 }
         ],
         students: [
-            { name: "Sophie Turner", email: "sophie.turner@epoka.edu.al", done: 1 }
+            {
+                name: "Sophie Turner", email: "sophie.turner@epoka.edu.al", done: 2,
+                review: { rating: 4, comment: "Useful tips. I would like more on editing." }
+            }
         ]
     });
 
