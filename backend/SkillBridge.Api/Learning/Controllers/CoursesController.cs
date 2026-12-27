@@ -21,4 +21,16 @@ public class CoursesController : ControllerBase
     {
         return courseService.GetPublishedCourses();
     }
+
+    // api endpoint: GET/ api/courses/1
+    [HttpGet("{id}")]
+    public ActionResult<Course> GetCourse(int id)
+    {
+        Course? course = courseService.GetPublishedCourse(id);
+
+        if(course==null)
+            return NotFound();
+
+        return course;
+    }
 }
