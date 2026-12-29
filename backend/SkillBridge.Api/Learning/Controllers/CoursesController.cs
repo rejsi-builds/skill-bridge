@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using SkillBridge.Api.Learning.Requests;
 using SkillBridge.Api.Learning.Services;
 using SkillBridge.Api.Models;
 
@@ -108,5 +109,24 @@ public class CoursesController : ControllerBase
 
         courseService.UpdateLessonProgress(courseService.GetEnrollment(course)!, lessonID, done);
         return NoContent();
+    }
+
+    // api endpoint: POST /api/courses/1/assignments/1/submission
+    [HttpPost("{id}/assignments/{assignmentID}/submission")]
+    public ActionResult Submit(int id, int assignmentID, SubmissionRequest request)
+    {
+        Course? course = courseService.GetMyCourse(id);
+
+        if (course == null || !course.Assignments.Exists(assignment => assignment.ID == assignmentID))
+            return NotFound();
+
+        string text = (request.Text ?? "").Trim();
+        string fileName = request.FileName ?? "";
+
+        if (text == "" && fileName == "")
+            return BadRequest("Write an answer or choose a file.");
+
+        courseService.Submit(courseService.GetEnrollment(course)!, assignmentID, text, fileName);
+        return Ok("Submitted.");
     }
 }

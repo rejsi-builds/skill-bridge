@@ -102,4 +102,16 @@ public class CourseService
                 LessonID = lessonID
             });
     }
+
+    // resubmitting an assignment replaces the old submission
+    public void Submit(Enrollment enrollment, int assignmentID, string text, string fileName)
+    {
+        enrollment.Submissions.RemoveAll(submission => submission.AssignmentID == assignmentID);
+        enrollment.Submissions.Add(new Submission
+        {
+            AssignmentID = assignmentID,
+            Text = text,
+            FileName = fileName
+        });
+    }
 }
