@@ -32,3 +32,9 @@ POST {{api}}/1/assignments/1/submission
 Content-Type: application/json
 
 { "text": "my answer" }
+
+### Review after completing a course
+PUT {{api}}/1/review
+Content-Type: application/json
+
+{ "rating": 5, "comment": "Great course" }
