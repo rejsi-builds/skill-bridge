@@ -26,3 +26,9 @@ GET {{api}}/1/progress
 
 ### Undo
 DELETE {{api}}/1/lessons/1/done
+
+### Submit an assignment
+POST {{api}}/1/assignments/1/submission
+Content-Type: application/json
+
+{ "text": "my answer" }
