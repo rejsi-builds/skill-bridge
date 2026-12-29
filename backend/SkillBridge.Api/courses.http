@@ -1,0 +1,16 @@
+@api = http://localhost:5016/api/courses
+
+### Take Course list
+GET {{api}}
+
+### Enroll (run this before the ones below)
+POST {{api}}/1/enroll
+
+### My courses
+GET {{api}}/mine
+
+### Course details
+GET {{api}}/1
+
+### Course assignments
+GET {{api}}/1/assignments
