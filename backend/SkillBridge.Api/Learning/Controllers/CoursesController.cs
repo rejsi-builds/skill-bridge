@@ -22,7 +22,7 @@ public class CoursesController : ControllerBase
         return courseService.GetPublishedCourses();
     }
 
-    // api endpoint: GET/ api/courses/1
+    // api endpoint: GET /api/courses/1
     [HttpGet("{id}")]
     public ActionResult<Course> GetCourse(int id)
     {
@@ -70,5 +70,43 @@ public class CoursesController : ControllerBase
 
         courseService.Enroll(course);
         return Ok("You are enrolled.");
+    }
+
+    // api endpoint: GET /api/courses/1/progress
+    [HttpGet("{id}/progress")]
+    public ActionResult<Enrollment> GetProgress(int id)
+    {
+        Course? course = courseService.GetMyCourse(id);
+
+        if (course == null)
+            return NotFound();
+
+        return courseService.GetEnrollment(course)!;
+    }
+
+    // api endpoint: PUT /api/courses/1/lessons/1/done
+    [HttpPut("{id}/lessons/{lessonID}/done")]
+    public ActionResult MarkDone(int id, int lessonID)
+    {
+        return SetDone(id, lessonID, true);
+    }
+
+    // api endpoint: DELETE /api/courses/1/lessons/1/done
+    [HttpDelete("{id}/lessons/{lessonID}/done")]
+    public ActionResult MarkNotDone(int id, int lessonID)
+    {
+        return SetDone(id, lessonID, false);
+    }
+
+    // handle lesson completion updates
+    private ActionResult SetDone(int id, int lessonID, bool done)
+    {
+        Course? course = courseService.GetMyCourse(id);
+
+        if (course == null || !courseService.HasLesson(course, lessonID))
+            return NotFound();
+
+        courseService.UpdateLessonProgress(courseService.GetEnrollment(course)!, lessonID, done);
+        return NoContent();
     }
 }

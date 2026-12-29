@@ -7,10 +7,10 @@ public class CourseService
     // dummy data, until we add the DB
     private readonly List<Course> courses = new()
     {
-new Course { ID = 1, Title = "Python for Beginners", Lecturer = "Sarah Miller", Category = "Programming", Difficulty = "Beginner",
-    Chapters = { new Chapter { ID = 1, CourseID = 1, Title = "Chapter 1: Introduction",
-        Lessons = { new Lesson { ID = 1, ChapterID = 1, Title = "Lesson 1: Getting Started", Minutes = 10 } } } },
-    Assignments = { new Assignment { ID = 1, CourseID = 1, Title = "Number guessing game", DueDate = DateOnly.FromDateTime(DateTime.Today).AddDays(7) } } },
+        new Course { ID = 1, Title = "Python for Beginners", Lecturer = "Sarah Miller", Category = "Programming", Difficulty = "Beginner",
+            Chapters = { new Chapter { ID = 1, CourseID = 1, Title = "Chapter 1: Introduction",
+                Lessons = { new Lesson { ID = 1, ChapterID = 1, Title = "Lesson 1: Getting Started", Minutes = 10 } } } },
+            Assignments = { new Assignment { ID = 1, CourseID = 1, Title = "Number guessing game", DueDate = DateOnly.FromDateTime(DateTime.Today).AddDays(7) } } },
         new Course { ID = 2, Title = "UI/UX Fundamentals", Lecturer = "Elena Petrova", Category = "Design", Difficulty = "Intermediate" },
         new Course { ID = 3, Title = "Git for Teams", Lecturer = "Alex Johnson", Category = "Programming", Difficulty = "Intermediate", Status = "Draft" }
     };
@@ -64,6 +64,7 @@ new Course { ID = 1, Title = "Python for Beginners", Lecturer = "Sarah Miller", 
         return mine;
     }
 
+    // check whether the course has reached its enrollment limit
     public bool IsFull(Course course)
     {
         return course.Limit > 0 && course.Enrollments.Count >= course.Limit;
@@ -77,5 +78,28 @@ new Course { ID = 1, Title = "Python for Beginners", Lecturer = "Sarah Miller", 
             Email = CurrentEmail,
             Name = CurrentName,
         });
+    }
+
+    // check if the course contains this lesson
+    public bool HasLesson(Course course, int lessonID)
+    {
+        foreach (Chapter chapter in course.Chapters)
+        {
+            if (chapter.Lessons.Exists(lesson => lesson.ID == lessonID))
+                return true;
+        }
+
+        return false;
+    }
+
+    public void UpdateLessonProgress(Enrollment enrollment, int lessonID, bool done)
+    {
+        enrollment.DoneLessons.RemoveAll(progress => progress.LessonID == lessonID);
+
+        if (done)
+            enrollment.DoneLessons.Add(new LessonProgress
+            {
+                LessonID = lessonID
+            });
     }
 }
