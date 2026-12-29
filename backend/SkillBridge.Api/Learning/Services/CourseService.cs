@@ -114,4 +114,23 @@ public class CourseService
             FileName = fileName
         });
     }
+
+    // check whether a course is completed
+    public bool IsCompleted(Course course, Enrollment enrollment)
+    {
+        int total = 0;
+
+        foreach (Chapter chapter in course.Chapters)
+        {
+            foreach (Lesson lesson in chapter.Lessons)
+            {
+                total++;
+
+                if (!enrollment.DoneLessons.Exists(progress => progress.LessonID == lesson.ID))
+                    return false;
+            }
+        }
+
+        return total > 0;
+    }
 }

@@ -113,20 +113,42 @@ public class CoursesController : ControllerBase
 
     // api endpoint: POST /api/courses/1/assignments/1/submission
     [HttpPost("{id}/assignments/{assignmentID}/submission")]
-    public ActionResult Submit(int id, int assignmentID, SubmissionRequest request)
+    public ActionResult Submit(int id, int assignmentID, SubmissionRequest submission)
     {
         Course? course = courseService.GetMyCourse(id);
 
         if (course == null || !course.Assignments.Exists(assignment => assignment.ID == assignmentID))
             return NotFound();
 
-        string text = (request.Text ?? "").Trim();
-        string fileName = request.FileName ?? "";
+        string text = (submission.Text ?? "").Trim();
+        string fileName = submission.FileName ?? "";
 
         if (text == "" && fileName == "")
             return BadRequest("Write an answer or choose a file.");
 
         courseService.Submit(courseService.GetEnrollment(course)!, assignmentID, text, fileName);
         return Ok("Submitted.");
+    }
+
+    // api endpoint: PUT /api/courses/1/review
+    [HttpPut("{id}/review")]
+    public ActionResult Review(int id, ReviewRequest review)
+    {
+        Course? course = courseService.GetMyCourse(id);
+
+        if (course == null)
+            return NotFound();
+
+        Enrollment enrollment = courseService.GetEnrollment(course)!;
+
+        if (!courseService.IsCompleted(course, enrollment))
+            return Conflict("Finish the course first.");
+
+        if (review.Rating < 1 || review.Rating > 5)
+            return BadRequest("The rating must be from 1 to 5.");
+
+        enrollment.Rating = review.Rating;
+        enrollment.Comment = (review.Comment ?? "").Trim();
+        return Ok("Review saved.");
     }
 }
