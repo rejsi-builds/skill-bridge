@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace SkillBridge.Api.Models;
 
 public class Course
@@ -16,5 +18,7 @@ public class Course
     public List<Chapter> Chapters { get; set; } = new();
     public List<Assignment> Assignments { get; set; } = new();
     public List<Webinar> Webinars { get; set; } = new();
+
+    [JsonIgnore] // never send the list of students to the browser
     public List<Enrollment> Enrollments { get; set; } = new();
 }

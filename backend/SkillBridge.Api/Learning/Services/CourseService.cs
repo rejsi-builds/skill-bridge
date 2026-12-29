@@ -15,14 +15,17 @@ new Course { ID = 1, Title = "Python for Beginners", Lecturer = "Sarah Miller", 
         new Course { ID = 3, Title = "Git for Teams", Lecturer = "Alex Johnson", Category = "Programming", Difficulty = "Intermediate", Status = "Draft" }
     };
 
-    // students only see published courses
+    private const string CurrentEmail = "rhaxhiaj24@epoka.edu.al";
+    private const string CurrentName = "Rejsi Haxhiaj";
+
+    // "Take Course": published courses, not taken yet and not full
     public List<Course> GetPublishedCourses()
     {
         List<Course> published = new();
 
         foreach (Course course in courses)
         {
-            if (course.Status == "Published")
+            if (course.Status == "Published" && GetEnrollment(course) == null && !IsFull(course))
                 published.Add(course);
         }
 
@@ -33,5 +36,46 @@ new Course { ID = 1, Title = "Python for Beginners", Lecturer = "Sarah Miller", 
     public Course? GetPublishedCourse(int id)
     {
         return courses.Find(course => course.ID == id && course.Status == "Published");
+    }
+
+    // return null if the student has not taken this course
+    public Enrollment? GetEnrollment(Course course)
+    {
+        return course.Enrollments.Find(enrollment => enrollment.Email == CurrentEmail);
+    }
+
+    // find a course the student takes (it may be archived or a draft by now)
+    public Course? GetMyCourse(int id)
+    {
+        return courses.Find(course => course.ID == id && GetEnrollment(course) != null);
+    }
+
+    // "My Courses": courses the student is enrolled in
+    public List<Course> GetMyCourses()
+    {
+        List<Course> mine = new();
+
+        foreach (Course course in courses)
+        {
+            if (GetEnrollment(course) != null)
+                mine.Add(course);
+        }
+
+        return mine;
+    }
+
+    public bool IsFull(Course course)
+    {
+        return course.Limit > 0 && course.Enrollments.Count >= course.Limit;
+    }
+
+    public void Enroll(Course course)
+    {
+        course.Enrollments.Add(new Enrollment
+        {
+            CourseID = course.ID,
+            Email = CurrentEmail,
+            Name = CurrentName,
+        });
     }
 }
