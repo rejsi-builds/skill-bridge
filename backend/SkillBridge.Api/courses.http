@@ -14,3 +14,15 @@ GET {{api}}/1
 
 ### Course assignments
 GET {{api}}/1/assignments
+
+### My progress
+GET {{api}}/1/progress
+
+### Mark lesson as done
+PUT {{api}}/1/lessons/1/done
+
+### Progress after marking (lesson 1 should be listed)
+GET {{api}}/1/progress
+
+### Undo
+DELETE {{api}}/1/lessons/1/done
