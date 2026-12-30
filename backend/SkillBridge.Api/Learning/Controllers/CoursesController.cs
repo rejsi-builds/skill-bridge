@@ -151,4 +151,20 @@ public class CoursesController : ControllerBase
         enrollment.Comment = (review.Comment ?? "").Trim();
         return Ok("Review saved.");
     }
+
+    // api endpoint: DELETE /api/courses/1/enroll
+    [HttpDelete("{id}/enroll")]
+    public ActionResult Leave(int id)
+    {
+        Course? course = courseService.GetMyCourse(id);
+
+        if (course == null)
+            return NotFound();
+
+        if (courseService.IsCompleted(course, courseService.GetEnrollment(course)!))
+            return Conflict("You can't leave a completed course.");
+
+        courseService.Leave(course);
+        return NoContent();
+    }
 }

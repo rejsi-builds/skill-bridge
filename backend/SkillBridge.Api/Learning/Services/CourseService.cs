@@ -133,4 +133,9 @@ public class CourseService
 
         return total > 0;
     }
+
+    public void Leave(Course course)
+    {
+        course.Enrollments.RemoveAll(enrollment => enrollment.Email == CurrentEmail);
+    }
 }
