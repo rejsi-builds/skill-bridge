@@ -38,3 +38,6 @@ PUT {{api}}/1/review
 Content-Type: application/json
 
 { "rating": 5, "comment": "Great course" }
+
+### Leave course
+DELETE {{api}}/1/enroll
