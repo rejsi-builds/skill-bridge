@@ -16,11 +16,11 @@ public class CoursesController : ControllerBase
         this.courseService = courseService;
     }
 
-    // api endpoint: GET /api/courses
+    // api endpoint: GET /api/courses or GET /api/courses?category=Design
     [HttpGet]
-    public List<Course> GetCourses()
+    public List<Course> GetCourses(string? category)
     {
-        return courseService.GetPublishedCourses();
+        return courseService.GetPublishedCourses(category);
     }
 
     // api endpoint: GET /api/courses/1
@@ -165,6 +165,18 @@ public class CoursesController : ControllerBase
             return Conflict("You can't leave a completed course.");
 
         courseService.Leave(course);
+        return NoContent();
+    }
+
+    // api endpoint: DELETE /api/courses/1/assignments/1/submission
+    [HttpDelete("{id}/assignments/{assignmentID}/submission")]
+    public ActionResult Withdraw(int id, int assignmentID)
+    {
+        Course? course = courseService.GetMyCourse(id);
+
+        if (course == null || !courseService.Withdraw(courseService.GetEnrollment(course)!, assignmentID))
+            return NotFound();
+
         return NoContent();
     }
 }

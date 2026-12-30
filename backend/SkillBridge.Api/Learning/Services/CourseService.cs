@@ -18,14 +18,14 @@ public class CourseService
     private const string CurrentEmail = "rhaxhiaj24@epoka.edu.al";
     private const string CurrentName = "Rejsi Haxhiaj";
 
-    // "Take Course": published courses, not taken yet and not full
-    public List<Course> GetPublishedCourses()
+    // "Take Course": published courses, not taken yet and not full, optionally by category
+    public List<Course> GetPublishedCourses(string? category)
     {
         List<Course> published = new();
 
         foreach (Course course in courses)
         {
-            if (course.Status == "Published" && GetEnrollment(course) == null && !IsFull(course))
+            if ((category == null || course.Category == category) && course.Status == "Published" && GetEnrollment(course) == null && !IsFull(course))
                 published.Add(course);
         }
 
@@ -137,5 +137,11 @@ public class CourseService
     public void Leave(Course course)
     {
         course.Enrollments.RemoveAll(enrollment => enrollment.Email == CurrentEmail);
+    }
+
+    // returns false if there was nothing to withdraw
+    public bool Withdraw(Enrollment enrollment, int assignmentID)
+    {
+        return enrollment.Submissions.RemoveAll(submission => submission.AssignmentID == assignmentID) > 0;
     }
 }
