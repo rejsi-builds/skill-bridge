@@ -141,7 +141,6 @@ function addTaskGroup(heading, tasks) {
 // Number on the Tasks tab: not submitted and due within 7 days (or overdue).
 // Red if one is overdue or due within 2 days, otherwise blue.
 function renderTaskCount(tasks) {
-
     let total = 0;
     let urgent = false;
 
@@ -180,7 +179,6 @@ function findAssignment(courseId, assignmentId) {
 }
 
 function openSubmit(courseId, assignmentId) {
-
     submitCourseId = courseId;
     submitAssignmentId = assignmentId;
 
@@ -206,12 +204,15 @@ function openSubmit(courseId, assignmentId) {
 
     document.getElementById("submitButton").textContent = assignment.done ? "Update submission" : "Submit";
 
+    // Only a submitted assignment can be withdrawn
+    let withdrawButton = document.getElementById("withdrawButton");
+    withdrawButton.classList.toggle("hidden", !assignment.done);
+
     openModal("submitModal");
 }
 
 // Text of the file box: the chosen file, the file sent before, or nothing yet
 function showFileName() {
-
     let file = document.getElementById("submitFile").files[0];
     let assignment = findAssignment(submitCourseId, submitAssignmentId);
 
@@ -231,7 +232,6 @@ function showFileName() {
 }
 
 function sendSubmission() {
-
     let assignment = findAssignment(submitCourseId, submitAssignmentId);
 
     // The lecturer deleted it while the window was open
@@ -262,4 +262,27 @@ function sendSubmission() {
 
     closeModal("submitModal");
     renderAll();
+}
+
+function askToWithdraw() {
+    let assignment = findAssignment(submitCourseId, submitAssignmentId);
+
+    document.getElementById("withdrawText").textContent =
+        "Your submission for \"" + assignment.title + "\" will be deleted.";
+
+    closeModal("submitModal");
+    openModal("withdrawModal");
+}
+
+function withdrawSubmission() {
+    let assignment = findAssignment(submitCourseId, submitAssignmentId);
+
+    if (assignment !== null) {
+        assignment.submission = null;
+        assignment.done = false;
+        saveData();
+        renderAll();
+    }
+
+    closeModal("withdrawModal");
 }

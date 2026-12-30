@@ -215,14 +215,47 @@ function openTakeCourse() {
     openModal("takeModal");
 }
 
+// Categories of the courses that can be taken. Returns the selected one.
+function fillCategories() {
+
+    let select = document.getElementById("categoryFilter");
+    let selected = select.value || "All";
+    let categories = ["All"];
+
+    courses.forEach((course) => {
+        if (!course.enrolled && !categories.includes(course.category)) {
+            categories.push(course.category);
+        }
+    });
+
+    // The last course of the selected category was just taken
+    if (!categories.includes(selected)) {
+        selected = "All";
+    }
+
+    select.innerHTML = "";
+
+    categories.forEach((name) => {
+        let option = document.createElement("option");
+        option.value = name;
+        option.textContent = name === "All" ? "All categories" : name;
+        select.append(option);
+    });
+
+    select.value = selected;
+    return selected;
+}
+
 function renderAvailable() {
 
     let availableList = document.getElementById("availableList");
     availableList.innerHTML = "";
 
+    let category = fillCategories();
+
     courses.forEach((course) => {
 
-        if (course.enrolled) {
+        if (course.enrolled || (category !== "All" && course.category !== category)) {
             return;
         }
 
@@ -366,6 +399,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("cancelLeaveButton").addEventListener("click", () => {
         closeModal("leaveModal");
     });
+
+    document.getElementById("withdrawButton").addEventListener("click", askToWithdraw);
+    document.getElementById("confirmWithdrawButton").addEventListener("click", withdrawSubmission);
+    document.getElementById("cancelWithdrawButton").addEventListener("click", () => {
+        closeModal("withdrawModal");
+    });
+    
+    document.getElementById("categoryFilter").addEventListener("change", renderAvailable);
 
     // Lesson window: finish the lesson
     document.getElementById("lessonDone").addEventListener("click", markLessonDone);

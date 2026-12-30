@@ -114,6 +114,18 @@
         </div>
     </div>
 
+    <!-- Withdraw submission window: asks before withdrawing -->
+    <div class="modal-bg" id="withdrawModal">
+        <div class="modal-box">
+            <h2>Are you sure?</h2>
+            <p id="withdrawText"></p>
+            <div class="buttons">
+                <button class="light" id="cancelWithdrawButton">Cancel</button>
+                <button class="danger" id="confirmWithdrawButton">Yes, withdraw</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Lesson window: the text and file the lecturer posted -->
     <div class="modal-bg" id="lessonModal">
         <div class="modal-box wide">
@@ -155,6 +167,7 @@
             <p class="error hidden" id="submitError">Write an answer or choose a file first.</p>
 
             <div class="buttons">
+                <button class="danger hidden" id="withdrawButton">Withdraw</button>
                 <button class="light" id="cancelSubmitButton">Cancel</button>
                 <button id="submitButton">Submit</button>
             </div>
@@ -187,7 +200,10 @@
         <div class="modal-box">
             <button class="close" id="closeTakeButton">✕</button>
             <h2>Take a Course</h2>
-            <p class="hint">Pick a course to start learning.</p>
+            <div class="take-top">
+                <p class="hint">Pick a course to start learning.</p>
+                <select id="categoryFilter" aria-label="Category"></select>
+            </div>
             <div id="availableList"></div>
         </div>
     </div>
