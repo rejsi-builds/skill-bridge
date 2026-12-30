@@ -41,3 +41,9 @@ Content-Type: application/json
 
 ### Leave course
 DELETE {{api}}/1/enroll
+
+### Filter by category
+GET {{api}}?category=Design
+
+### Withdraw (enroll and submit first)
+DELETE {{api}}/1/assignments/1/submission
