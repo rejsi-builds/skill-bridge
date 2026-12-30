@@ -357,6 +357,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // Every minute: a webinar may have started or ended
     setInterval(renderSchedule, 60000);
 
+    // Leave course
+    document.getElementById("leaveButton").addEventListener("click", askToLeave);
+    document.getElementById("confirmLeaveButton").addEventListener("click", leaveCourse);
+    document.getElementById("closeLeaveButton").addEventListener("click", () => {
+        closeModal("leaveModal");
+    });
+    document.getElementById("cancelLeaveButton").addEventListener("click", () => {
+        closeModal("leaveModal");
+    });
+
     // Lesson window: finish the lesson
     document.getElementById("lessonDone").addEventListener("click", markLessonDone);
 

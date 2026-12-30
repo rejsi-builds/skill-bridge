@@ -9,6 +9,29 @@ function openCourse(id) {
     panel.scrollIntoView({ behavior: "smooth" });
 }
 
+// The course that is open in the panel
+let leaveCourseID = 0;
+
+function askToLeave() {
+    document.getElementById("leaveText").textContent =
+        "If you leave \"" + getCourse(leaveCourseID).title + "\", your progress and submissions will be deleted.";
+    openModal("leaveModal");
+}
+
+function leaveCourse() {
+    let course = getCourse(leaveCourseID);
+
+    if (course !== null) {
+        course.enrolled = false;
+        saveData(); // removes the enrollment
+        courses = buildCourses(); // forget the old ticks and submissions
+    }
+
+    closeModal("leaveModal");
+    closeCourse();
+    renderAll();
+}
+
 function closeCourse() {
     document.getElementById("coursePanel").classList.add("hidden");
 }
@@ -19,6 +42,10 @@ function renderDetails(id) {
 
     document.getElementById("detailTitle").textContent = course.title;
     document.getElementById("detailLecturer").textContent = course.lecturer;
+
+    // A completed course cannot be left, so its review is not lost
+    document.getElementById("leaveButton").classList.toggle("hidden", isCompleted(course));
+    leaveCourseID = course.id;
 
     let detailBody = document.getElementById("detailBody");
     detailBody.innerHTML = "";

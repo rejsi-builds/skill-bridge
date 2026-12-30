@@ -91,10 +91,28 @@
             </div>
 
             <div id="detailBody"></div>
+
+            <div class="buttons">
+                <button class="danger" id="leaveButton">Leave course</button>
+            </div>
         </div>
 
     </div>
 
+
+    <!-- Leave course window: asks before leaving -->
+    <div class="modal-bg" id="leaveModal">
+        <div class="modal-box">
+            <button class="close" id="closeLeaveButton" aria-label="Close">✕</button>
+            <h2>Are you sure?</h2>
+            <p id="leaveText"></p>
+
+            <div class="buttons">
+                <button class="light" id="cancelLeaveButton">Cancel</button>
+                <button class="danger" id="confirmLeaveButton">Yes, leave</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Lesson window: the text and file the lecturer posted -->
     <div class="modal-bg" id="lessonModal">
