@@ -11,5 +11,11 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite("Data S
 
 var app = builder.Build();
 
+// add the demo courses to the database
+using (var scope = app.Services.CreateScope())
+{
+    DemoData.Add(scope.ServiceProvider.GetRequiredService<AppDbContext>());
+}
+
 app.MapControllers();
 app.Run();
