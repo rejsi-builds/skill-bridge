@@ -1,2 +1,7 @@
 bin/
 obj/
+
+# DB files
+*.db
+*.db-shm
+*.db-wal
